@@ -16,6 +16,13 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+      - name: Extract uploaded Android source archive
+        run: |
+          test -f SpiritCommunicatorAndroid_v0.3.0_source.zip
+          mkdir -p /tmp/spirit-source
+          unzip -q SpiritCommunicatorAndroid_v0.3.0_source.zip -d /tmp/spirit-source
+          cp -a /tmp/spirit-source/SpiritCommunicatorAndroid/. .
+          test -f app/src/main/java/com/example/spiritcommunicator/MainActivity.kt
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
